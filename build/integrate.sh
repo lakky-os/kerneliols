@@ -18,7 +18,15 @@ chmod 755 $CHROOT/usr/share/calamares/helpers/calamares-bootloader-config \
 rm -rf $CHROOT/etc/calamares/branding/debian $CHROOT/etc/calamares/branding/default
 cp -a $K/config/calamares/. $CHROOT/etc/calamares/
 
+# --- 2b. базовые QML Calamares: БЕЗ /etc/calamares/qml Calamares 3.3 не стартует ---
+if [ ! -d $CHROOT/etc/calamares/qml ] && [ -d $CHROOT/usr/share/calamares/qml ]; then
+  cp -a $CHROOT/usr/share/calamares/qml $CHROOT/etc/calamares/qml
+  echo "qml dir created from /usr/share/calamares/qml"
+fi
+
 # --- 3. ассеты ---
+mkdir -p $CHROOT/usr/share/backgrounds $CHROOT/usr/share/pixmaps
+for s in 48 64 128; do mkdir -p $CHROOT/usr/share/icons/hicolor/${s}x${s}/apps; done
 cp -a $K/assets/kernelos-wallpaper.png $CHROOT/usr/share/backgrounds/kernelos-wallpaper.png
 cp -a $K/assets/logo-48.png  $CHROOT/usr/share/pixmaps/kernelos-logo.png
 cp -a $K/assets/logo-64.png  $CHROOT/usr/share/pixmaps/kernelos-logo-64.png

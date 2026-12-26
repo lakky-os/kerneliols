@@ -40,7 +40,7 @@ rm -rf $CHROOT/var/backups/* 2>/dev/null || true
 rm -rf $CHROOT/var/crash/* 2>/dev/null || true
 
 # 5. machine-id: пустой (генерируется при первой загрузке)
-truncate -s0 $CHROOT/etc/machine-id
+rm -f $CHROOT/etc/machine-id && truncate -s0 $CHROOT/etc/machine-id
 rm -f $CHROOT/var/lib/dbus/machine-id
 ln -s /etc/machine-id $CHROOT/var/lib/dbus/machine-id
 

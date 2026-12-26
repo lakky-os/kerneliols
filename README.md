@@ -1,7 +1,19 @@
-# Kernelli OS 1.6.0
+# Kernelli OS 1.6.2
 
 Компактный live-дистрибутив Linux на базе Debian 13 (trixie), ядро 6.12.
 Русский интерфейс, X11 (Openbox + tint2 + jgmenu), обновления через GitHub.
+
+## Что нового в 1.6.2
+
+1. **Надёжность обновителя**: две попытки загрузки манифеста (curl → wget,
+   пауза 2 с) при нестабильной сети/Wi-Fi.
+2. **min_version в манифесте**: сервер может задать минимальную версию ОС для
+   автообновления; слишком старые системы получают внятное сообщение
+   (скачать новый ISO) вместо молчаливого отказа.
+3. **Тестируемость**: пути обновителя переопределяются переменными
+   окружения (KOS_UPDATER_CONF, KOS_VERSION_FILE, …) — обновитель покрыт
+   автотестом `scripts/test-kos-updater.sh`.
+4. Сервер обновлений перенесён в репозиторий `lakky-os/kerneliols-updates`.
 
 ## Что нового в 1.6.0
 
@@ -36,8 +48,12 @@ kernelli-os/
 ├── scripts/
 │   ├── make_update.py             — сборка пакета обновления + manifest.json
 │   ├── README-updates-RU.md       — как выпускать обновления через GitHub
+│   ├── test-kos-updater.sh        — автотест обновителя
 │   └── gen_assets.py              — генератор ассетов
-├── desktop-boot-test.png          — скриншот загрузки 1.6.0 (QEMU)
+├── dist/
+│   ├── payload-1.6.2/             — payload пакета обновления 1.6.2
+│   └── manifest.json, kerneliols-update-1.6.2.tar.zst
+├── desktop-boot-test.png          — скриншот загрузки (QEMU)
 └── installer-welcome-test.png     — скриншот установщика
 ```
 
@@ -72,6 +88,6 @@ config/calamares/
 
 ## Сборка ISO
 
-ISO: `kerneliols-1.6.0.iso` (~1.0 ГБ, BIOS + UEFI, El Torito + isohybrid).
+ISO: `kerneliols-1.6.2.iso` (~1.0 ГБ, BIOS + UEFI, El Torito + isohybrid).
 Загрузка проверена в QEMU: ядро → initramfs (live-boot) → systemd →
 lightdm → автологин → рабочий стол Openbox/tint2 (`desktop-boot-test.png`).

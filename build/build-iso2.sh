@@ -1,37 +1,43 @@
 #!/bin/bash
-# Полная сборка ISO Kernelli OS 1.6.0: xorriso + grub BIOS/UEFI (проверенный рецепт)
+# Сборка ISO Kernelli OS (xorriso + grub BIOS/UEFI, проверенный рецепт)
+# Использование: VERSION=1.6.2 build-iso2.sh
 set -e
 source /home/z/my-project/kos-build/env.sh
+VERSION="${VERSION:-1.6.2}"
+VORTAG="KERNELLI$(echo "$VERSION" | tr -d .)"   # метка тома ISO9660 (KERNELLI162)
 GP=$TOOLS/usr/lib/grub
 CHROOT=$BUILD/chroot
 ISO_TREE=$BUILD/iso-tree
 EFI_TREE=$BUILD/efi-tree
-OUT=/home/z/my-project/download/kerneliols-1.6.0.iso
+OUT=/home/z/my-project/download/kerneliols-$VERSION.iso
+
+echo "=== Версия $VERSION, метка тома $VORTAG ==="
 
 rm -rf $ISO_TREE
 mkdir -p $ISO_TREE/live $ISO_TREE/boot/grub/i386-pc $ISO_TREE/boot/grub/x86_64-efi
 
 echo "=== 1. ядро + initrd + squashfs ==="
-cp $CHROOT/boot/vmlinuz-* $ISO_TREE/live/vmlinuz
-cp $CHROOT/boot/initrd.img-* $ISO_TREE/live/initrd.img
-cp $BUILD/filesystem.squashfs $ISO_TREE/live/filesystem.squashfs
+# жёсткие ссылки вместо копий — экономия ~1 ГБ при сборке
+ln -f $CHROOT/boot/vmlinuz-* $ISO_TREE/live/vmlinuz
+ln -f $CHROOT/boot/initrd.img-* $ISO_TREE/live/initrd.img
+ln -f $BUILD/filesystem.squashfs $ISO_TREE/live/filesystem.squashfs
 
 echo "=== 2. grub.cfg ==="
-cat > $ISO_TREE/boot/grub/grub.cfg <<'EOF'
+cat > $ISO_TREE/boot/grub/grub.cfg <<EOF
 set timeout=15
 set default=0
 
-menuentry "Kernelli OS 1.6.0 (amd64)" {
+menuentry "Kernelli OS $VERSION (amd64)" {
     linux /live/vmlinuz boot=live components quiet locales=ru_RU.UTF-8
     initrd /live/initrd.img
 }
 
-menuentry "Kernelli OS 1.6.0 — безопасный режим (nomodeset)" {
+menuentry "Kernelli OS $VERSION — безопасный режим (nomodeset)" {
     linux /live/vmlinuz boot=live components quiet nomodeset locales=ru_RU.UTF-8
     initrd /live/initrd.img
 }
 
-menuentry "Kernelli OS 1.6.0 — загрузка в ОЗУ (toram)" {
+menuentry "Kernelli OS $VERSION — загрузка в ОЗУ (toram)" {
     linux /live/vmlinuz boot=live toram components quiet locales=ru_RU.UTF-8
     initrd /live/initrd.img
 }
@@ -50,9 +56,9 @@ cp $GP/i386-pc/*.mod $ISO_TREE/boot/grub/i386-pc/
 cp $GP/x86_64-efi/*.mod $ISO_TREE/boot/grub/x86_64-efi/
 
 echo "=== 4. ранний конфиг + core.img (BIOS) ==="
-cat > /tmp/grub-early.cfg <<'EOF'
-search.fs_label KERNELLI160 root
-set prefix=($root)/boot/grub
+cat > /tmp/grub-early.cfg <<EOF
+search.fs_label $VORTAG root
+set prefix=(\$root)/boot/grub
 EOF
 $TOOLS/usr/bin/grub-mkimage -O i386-pc -d $GP/i386-pc \
   -o /tmp/grub-core-bios.img \
@@ -76,11 +82,11 @@ mmd    -i $ISO_TREE/boot/grub/efi.img ::/EFI/BOOT
 mcopy  -i $ISO_TREE/boot/grub/efi.img $EFI_TREE/EFI/BOOT/bootx64.efi ::/EFI/BOOT/bootx64.efi
 
 echo "=== 6. xorriso ==="
-rm -f $OUT
+rm -f $OUT $OUT.sha256
 cd $BUILD
 $TOOLS/usr/bin/xorriso -as mkisofs \
   -r \
-  -V "KERNELLI160" \
+  -V "$VORTAG" \
   -o $OUT \
   -isohybrid-mbr $GP/i386-pc/boot_hybrid.img \
   -b boot/grub/i386-pc/eltorito.img \
