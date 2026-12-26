@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "kos-installer-cleanup"
+interface:  "process"
+command:    "/usr/share/calamares/helpers/kos-installer-cleanup"
+timeout:    300

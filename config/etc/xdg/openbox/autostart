@@ -1,0 +1,13 @@
+# Kernelli OS — автозапуск X-сессии
+# агент polkit
+lxpolkit &
+# уведомления
+dunst &
+# сетевой апплет
+nm-applet &
+# рабочий стол и обои
+pcmanfm --desktop --profile default &
+# панель
+(sleep 1; tint2) &
+# проверка обновлений KernelOS (тихая, раз в сессию)
+(sleep 30; kos-updater --check) &

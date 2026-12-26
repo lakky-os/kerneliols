@@ -1,0 +1,3 @@
+# Kernelli OS live: парольный доступ sudo для пользователя live-сессии.
+# Файл удаляется при установке системы на диск.
+user ALL=(ALL) NOPASSWD: ALL

@@ -1,0 +1,41 @@
+#!/bin/bash
+# ============================================================
+# kos-installer-cleanup — очистка live-остатков в установленной
+# системе Kernelli OS (запускается Calamares на хосте).
+#  - удаляет автологин lightdm live-сессии
+#  - удаляет NOPASSWD-правило sudo live-пользователя
+#  - удаляет каталог /home/user, если новый пользователь другой
+#  - обновляет кэш обновлений KernelOS
+# ============================================================
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+
+if [ -z "$CHROOT" ]; then
+    echo "kos-installer-cleanup: не найдена точка монтирования цели" >&2
+    exit 1
+fi
+
+echo " * Очистка live-конфигурации Kernelli OS..."
+
+# 1. автологин live-сессии
+rm -f "$CHROOT/etc/lightdm/lightdm.conf.d/20-live-autologin.conf"
+if [ -f "$CHROOT/etc/lightdm/lightdm.conf" ]; then
+    sed -i '/^autologin-user=/d; /^autologin-user-timeout=/d; /^autologin-session=/d' \
+        "$CHROOT/etc/lightdm/lightdm.conf"
+fi
+
+# 2. NOPASSWD sudo live-пользователя
+rm -f "$CHROOT/etc/sudoers.d/90-live-nopasswd"
+
+# 3. каталог live-пользователя, если новый пользователь другой
+if ! chroot "$CHROOT" getent passwd user >/dev/null 2>&1; then
+    rm -rf "$CHROOT/home/user"
+fi
+
+# 3.5. иконка установщика с рабочего стола (нужна только в live)
+rm -f "$CHROOT/home/"*/Desktop/install-kernelli.desktop
+
+# 4. реестр проверки обновлений
+rm -rf "$CHROOT/var/lib/kos-updater" "$CHROOT/var/cache/kos-updater"
+
+echo " * Очистка завершена."
+exit 0

@@ -1,0 +1,46 @@
+---
+componentName:  kernelli
+
+strings:
+    productName:         "Kernelli OS"
+    shortProductName:    "KernelOS"
+    version:             "1.6.0"
+    shortVersion:        "1.6.0"
+    versionedName:       "Kernelli OS 1.6.0"
+    shortVersionedName:  "KernelOS 1.6.0"
+    bootloaderEntryName: "Kernelli OS"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "slide.png"
+
+# фирменное слайд-шоу (QML, Calamares 3.3 = API 2)
+slideshow: "slideshow.qml"
+slideshowAPI: 2
+
+style:
+    sidebarBackground:    "#16203c"
+    sidebarText:          "#d8e0ff"
+    sidebarTextHighlight: "#2a3a6e"
+    sidebarStyle:         "Paired"
+    navigationStyle:      "Qml"
+
+Welcome:
+    style:
+        sidebarBackground:  "#16203c"
+        sidebarText:        "#d8e0ff"
+        sidebarTextHighlight: "#2a3a6e"
+
+requirements:
+    requiredStorage:    8
+    requiredRam:        1.0
+    check:
+        - storage
+        - ram
+        - power
+        - root
+    required:
+        - storage
+        - ram
+        - root

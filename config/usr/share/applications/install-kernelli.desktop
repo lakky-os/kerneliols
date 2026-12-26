@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Установить Kernelli OS
+Name[ru]=Установить Kernelli OS
+Name[en]=Install Kernelli OS
+GenericName=Установка системы
+GenericName[ru]=Установка системы на диск
+Comment=Установить Kernelli OS на жёсткий диск или в виртуальную машину
+Comment[ru]=Установить Kernelli OS на жёсткий диск или в виртуальную машину
+Exec=install-kernelli
+Icon=/usr/share/pixmaps/kernelos-logo.png
+Terminal=false
+Categories=System;
+Keywords=installer;calamares;установка;
+StartupNotify=true
+X-KDE-StartupNotify=true

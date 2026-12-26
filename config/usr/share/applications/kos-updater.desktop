@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Обновление KernelOS
+Name[ru]=Обновление KernelOS
+Name[en]=KernelOS Update
+GenericName=Обновление системы
+GenericName[ru]=Обновление системы
+Comment=Обновить Kernelli OS без скачивания ISO-образа (через GitHub)
+Comment[ru]=Обновить Kernelli OS без скачивания ISO-образа (через GitHub)
+Exec=kos-updater
+Icon=/usr/share/pixmaps/kos-updater.png
+Terminal=false
+Categories=Settings;System;Network;
+Keywords=update;upgrade;обновление;обс;
+StartupNotify=true

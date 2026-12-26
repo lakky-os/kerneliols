@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Обновить пакеты Debian
+Name[ru]=Обновить пакеты Debian
+GenericName=apt upgrade
+Comment=Обновить пакеты базы Debian (apt update && apt dist-upgrade)
+Comment[ru]=Обновить пакеты базы Debian (apt update && apt dist-upgrade)
+Exec=kos-updater --apt
+Icon=software-properties
+Terminal=false
+Categories=Settings;System;
+Keywords=apt;packages;обновление;
+StartupNotify=false

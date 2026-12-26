@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="Kernelli OS">
+    <item label="Меню приложений (jgmenu)">
+      <action name="Execute"><command>jgmenu_run</command></action>
+    </item>
+    <item label="Обновление KernelOS">
+      <action name="Execute"><command>kos-updater</command></action>
+    </item>
+    <separator/>
+    <item label="Файловый менеджер">
+      <action name="Execute"><command>pcmanfm</command></action>
+    </item>
+    <item label="Терминал">
+      <action name="Execute"><command>lxterminal</command></action>
+    </item>
+    <item label="Настройки экрана">
+      <action name="Execute"><command>xrandr --interactive</command></action>
+    </item>
+    <separator/>
+    <item label="Перезагрузка">
+      <action name="Execute"><command>systemctl reboot</command></action>
+    </item>
+    <item label="Выключение">
+      <action name="Execute"><command>systemctl poweroff</command></action>
+    </item>
+  </menu>
+</openbox_menu>
